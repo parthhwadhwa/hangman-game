@@ -1,0 +1,274 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+    max-width: 900px;
+    width: 90%;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: 3px;
+}
+
+.instructions {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.alphabet-container {
+    margin: 30px 0;
+}
+
+.alphabet-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.letter-btn {
+    width: 45px;
+    height: 45px;
+    border: 2px solid #4CAF50;
+    background: #4CAF50;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.letter-btn:hover {
+    background: #45a049;
+    transform: scale(1.1);
+}
+
+.letter-btn:disabled {
+    background: #666;
+    border-color: #666;
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.5;
+}
+
+.letter-btn.wrong {
+    background: #f44336;
+    border-color: #f44336;
+}
+
+.letter-btn.correct {
+    background: #2196F3;
+    border-color: #2196F3;
+}
+
+.question-section {
+    margin: 30px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+#question-text {
+    font-size: 1.4rem;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.answer-section {
+    margin: 30px 0;
+}
+
+#answer-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+    letter-spacing: 8px;
+    font-family: 'Courier New', monospace;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lives-section {
+    margin: 20px 0;
+}
+
+#lives-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.lives-critical {
+    color: #f44336 !important;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.message-section {
+    margin: 20px 0;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#game-message {
+    font-size: 1.8rem;
+    font-weight: bold;
+    padding: 15px 30px;
+    border-radius: 10px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.win-message {
+    background: #4CAF50;
+    color: white;
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+}
+
+.lose-message {
+    background: #f44336;
+    color: white;
+    box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.controls {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.control-btn {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+#hint-btn {
+    background: #FF9800;
+    color: white;
+}
+
+#hint-btn:hover {
+    background: #F57C00;
+    transform: translateY(-2px);
+}
+
+#new-game-btn {
+    background: #9C27B0;
+    color: white;
+}
+
+#new-game-btn:hover {
+    background: #7B1FA2;
+    transform: translateY(-2px);
+}
+
+.control-btn:disabled {
+    background: #666;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Loading state */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .instructions {
+        font-size: 1rem;
+    }
+    
+    .letter-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+    
+    #answer-display {
+        font-size: 1.8rem;
+        letter-spacing: 4px;
+    }
+    
+    #question-text {
+        font-size: 1.1rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .control-btn {
+        width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .alphabet-row {
+        gap: 4px;
+    }
+    
+    .letter-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+    }
+    
+    #answer-display {
+        font-size: 1.4rem;
+        letter-spacing: 2px;
+        padding: 15px;
+    }
+}

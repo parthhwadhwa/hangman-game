@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>HANGMAN GAME</h1>
+        <p class="instructions">Use the alphabet below to guess the word, or click hint to get a clue.</p>
+        
+        <!-- Alphabet buttons -->
+        <div class="alphabet-container">
+            <div class="alphabet-row">
+                <button class="letter-btn" data-letter="a">a</button>
+                <button class="letter-btn" data-letter="b">b</button>
+                <button class="letter-btn" data-letter="c">c</button>
+                <button class="letter-btn" data-letter="d">d</button>
+                <button class="letter-btn" data-letter="e">e</button>
+                <button class="letter-btn" data-letter="f">f</button>
+                <button class="letter-btn" data-letter="g">g</button>
+                <button class="letter-btn" data-letter="h">h</button>
+                <button class="letter-btn" data-letter="i">i</button>
+                <button class="letter-btn" data-letter="j">j</button>
+                <button class="letter-btn" data-letter="k">k</button>
+                <button class="letter-btn" data-letter="l">l</button>
+                <button class="letter-btn" data-letter="m">m</button>
+                <button class="letter-btn" data-letter="n">n</button>
+                <button class="letter-btn" data-letter="o">o</button>
+                <button class="letter-btn" data-letter="p">p</button>
+                <button class="letter-btn" data-letter="q">q</button>
+                <button class="letter-btn" data-letter="r">r</button>
+                <button class="letter-btn" data-letter="s">s</button>
+            </div>
+            <div class="alphabet-row">
+                <button class="letter-btn" data-letter="t">t</button>
+                <button class="letter-btn" data-letter="u">u</button>
+                <button class="letter-btn" data-letter="v">v</button>
+                <button class="letter-btn" data-letter="w">w</button>
+                <button class="letter-btn" data-letter="x">x</button>
+                <button class="letter-btn" data-letter="y">y</button>
+                <button class="letter-btn" data-letter="z">z</button>
+            </div>
+        </div>
+
+        <!-- Question display -->
+        <div class="question-section">
+            <h3 id="question-text">Loading question...</h3>
+        </div>
+
+        <!-- Answer display -->
+        <div class="answer-section">
+            <div id="answer-display">_ _ _ _ _ _ _ _ _ _</div>
+        </div>
+
+        <!-- Lives display -->
+        <div class="lives-section">
+            <h3 id="lives-text">You have 10 lives</h3>
+        </div>
+
+        <!-- Game message -->
+        <div class="message-section">
+            <div id="game-message"></div>
+        </div>
+
+        <!-- Game controls -->
+        <div class="controls">
+            <button id="hint-btn" class="control-btn">Hint</button>
+            <button id="new-game-btn" class="control-btn">New Game</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
